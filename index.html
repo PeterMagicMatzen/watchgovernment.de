@@ -13,7 +13,7 @@
     a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     #stage{position:fixed;inset:0;overflow:hidden;background:var(--stage);z-index:0}
     .layer{position:absolute;inset:0;opacity:0;visibility:hidden;will-change:transform,opacity;transform-origin:50% 50%;overflow:hidden}
-    .layer img{position:absolute;left:50%;top:50%;width:var(--iw);height:var(--ih);object-fit:cover;transform:translate(-50%,-50%);display:block;max-width:none;user-select:none;pointer-events:none}.layer[data-k="1"] img{object-position:50% 38%}
+    .layer img{position:absolute;left:50%;top:50%;width:var(--iw);height:var(--ih);object-fit:cover;transform:translate(-50%,-50%);display:block;max-width:none;user-select:none;pointer-events:none}.layer[data-k="1"] img,.layer[data-k="6"] img{object-position:50% 38%}
     #flight{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;z-index:3}
     #shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(20,32,66,.45) 0%,rgba(20,32,66,0) 26%,rgba(20,32,66,0) 74%,rgba(20,32,66,.5) 100%);z-index:4}
     #trace{position:absolute;width:calc(3 * var(--u));margin-left:calc(-1.5 * var(--u));border-radius:9px;transform-origin:50% 100%;opacity:0;pointer-events:none;z-index:4;background:linear-gradient(0deg,rgba(255,226,180,.25),#fff6e6 70%,#fff);box-shadow:0 0 calc(10 * var(--u)) rgba(255,214,150,.9),0 0 calc(26 * var(--u)) rgba(255,196,120,.55)}
@@ -47,10 +47,10 @@
     <div class="layer" data-k="0"><img alt="Ornate concert organ in a grand hall with a seated visitor" src=""></div>
     <div class="layer" data-k="1"><img alt="Person standing in front of an ornate concert organ" src=""></div>
     <div class="layer" data-k="2"><img alt="Double-height alpine lobby" src=""></div>
-    <div class="layer" data-k="3"><img alt="Level 32 glass-fronted residence" src=""></div>
-    <div class="layer" data-k="4"><img alt="Sunset penthouse residence" src=""></div>
-    <div class="layer" data-k="5"><img alt="Rooftop infinity pool and pavilion" src=""></div>
-    <div class="layer" data-k="6"><img alt="Halden Peaks tower at night" src=""></div>
+    <div class="layer" data-k="3"><img alt="Concert organ pipes and gilded ornament" src=""></div>
+    <div class="layer" data-k="4"><img alt="Concert organ in the grand hall" src=""></div>
+    <div class="layer" data-k="5"><img alt="Concert organ viewed across the wooden floor" src=""></div>
+    <div class="layer" data-k="6"><img alt="Empty concert organ in a grand hall" src=""></div>
     <canvas id="flight"></canvas><div id="trace"></div><div id="shade"></div>
   </main>
   <div id="ui">
@@ -72,7 +72,7 @@
       const CDN='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
       const files=['hf_20261213_152412_901ef06a-c597-4535-8085-8ac8a08beb68.png','hf_20261213_152503_26bcfbd7-42a8-4f87-86dd-382db13582c7.png','hf_20261213_152602_97a67783-cae7-4c36-b3ae-458e4c6949a0.png','hf_20261213_152505_d2b56638-548d-4a55-8c4b-aac2d9bdf57e.png','hf_20261213_155001_c4056915-14ea-4636-9e7e-05c4fbf296a9.png','hf_20261213_152652_cbe78d90-364b-4c1e-869a-817819435823.png','hf_20261213_152510_24a549a4-c8ef-4000-88b8-059e24f5d0ed.png'];
       const proxy=u=>'https://images.higgs.ai/?default=1&output=webp&url='+encodeURIComponent(u)+'&w=2400&q=85';
-      document.querySelectorAll('.layer img').forEach((img,i)=>img.src=i===0?'organ-main.webp':i===1?'organ-portrait.png':i===2?'organ-lobby.webp':proxy(CDN+files[i]));
+      document.querySelectorAll('.layer img').forEach((img,i)=>img.src=['organ-main.webp','organ-portrait.png','organ-lobby.webp','organ-main.webp','organ-portrait.png','organ-lobby.webp','organ-final.webp'][i]);
       const layers=[...document.querySelectorAll('.layer')], W=()=>innerWidth,H=()=>innerHeight, AR=2688/1520;
       const keys=[[[0,1,1,0,0],[1.2,1,1,0,0],[1.8,1,1.38,0,-.19],[2.05,0,1.5,0,-.25]],[[1.7,0,1.22,0,.1],[2.05,1,1.1,0,-.02],[2.6,1,1.3,0,-.066],[3.2,1,1.8,0,-.40],[3.45,0,2.1,0,-.46]],[[3.15,0,1,0,0],[3.45,1,1.03,0,0],[4.3,1,1.12,0,0],[4.68,0,1.45,0,.22]],[[4.45,0,1.4,0,-.2],[4.78,1,1.3,0,-.15],[5.9,1,1.04,0,0],[6.6,1,1.08,0,0],[7,0,1.12,0,0]],[[6.45,0,1.06,0,0],[7,1,1.08,0,0],[8,1,1.14,0,0],[8.5,0,1.45,0,.22]],[[8.2,0,1.45,0,-.22],[8.55,1,1.25,0,-.12],[9,1,1.05,0,0],[9.3,0,1.06,0,0]],[[9,0,1.1,0,0],[9.3,1,1.05,0,0],[10,1,1,0,0]]];
       const tags=[['PRIVATE ARRIVAL',1,.305,.70,2.15,2.62],['24/7 SKI VALET',1,.74,.66,2.25,2.62],['FIRESIDE BAR',2,.14,.62,3.72,4.32],['CONCIERGE',2,.50,.62,3.86,4.32],['RESIDENTS\' LOUNGE',2,.85,.70,4,4.32],['32 · RESIDENCE',3,.55,.42,5.8,6.45],['PANORAMIC RESIDENCE',4,.55,.40,7.52,8],['INFINITY POOL',5,.38,.80,8.72,9.02],['PRIVATE DINING',5,.84,.62,8.8,9.02]];
